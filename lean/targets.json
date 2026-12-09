@@ -24,6 +24,30 @@
           "value": "这条猜想给出了网络增加一个顶点时端点有效电阻增量的精确极限，将原论文在带宽为 $2$ 时得到的极限 $1/5$ 推广到每个固定的正整数带宽 $k$。"
         }
       },
+      "review": {
+        "boundary_cases": "The size-two graph is one edge for any positive k. The band rule allows complete graphs when k ≥ n − 1. At k = 1 the graph is a path and the limit constant is one.",
+        "correspondence": {
+          "conclusion": "For each admitted k a Kirchhoff resistance sequence exists and the increment of every such sequence tends to 6 divided by k(k+1)(2k+1).",
+          "correspondence": "The source and sink are paper vertices 1 and n, mapped to zero and the last finite index. At n = t + 2 the paper increment is R (t + 1) minus R t.",
+          "definitions": "Vertices of Fin n correspond to the paper labels by addition of one. The symmetric positive band becomes a loopless simple graph and its real Laplacian models unit edge conductances.",
+          "hypotheses": "The bandwidth is a fixed positive integer. The full graph is used at each size with unit edge resistances. Sizes start at two to give distinct endpoints.",
+          "reviewer": "site-review-QznMKc7NbvfUJXsXyGmRV4JFCaeBw4gkK-_2lfxVMWw",
+          "scope": "The target formalizes the full straight family from Conjecture 44. Conjectures 49 and 50 concern linear 2-trees in general and triangular grids, respectively.",
+          "source_statement": "Conjecture 44 and Definition 43 appear in section 7 on page 20 of arXiv:1712.05883v1. Section 2 on page 3 specifies the electrical definition of the endpoint resistance."
+        },
+        "dependencies": "The fixed target uses Mathlib for simple graphs, finite vertices, real graph Laplacians and topological limits. The declared source is Conjecture 44 with the paper’s electrical definition. The proof candidate cites the separately pinned TrureTuring result.",
+        "domains": "The bandwidth is a positive natural number, sizes cover all n ≥ 2, voltages are real vectors on the finite vertex set, and endpoint resistances are real-valued.",
+        "evidence": {
+          "audit_sha256": "1756c8389aabe499417215ffe15c67377930e883280adad4128a1be977af83a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e12ff5bb058aabd17c8f01e5561f495d713db4ad9581463314502954efca451"
+        },
+        "nonvacuity": "Every graph in scope contains the consecutive path, and zero total current ensures solvability for its Laplacian. The constant kernel gives the same endpoint drop for every voltage solution. The target explicitly demands a resistance sequence.",
+        "preparer": "site-publication-b5ade64dd2eddacbd5a46dab183aa8a13866ae17",
+        "reviewer": "site-review-QznMKc7NbvfUJXsXyGmRV4JFCaeBw4gkK-_2lfxVMWw",
+        "source_sha256": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270",
+        "target_digest": "36d23526b982af30e42239c09a07d58d51e2bbdbfca946f8eddb68c7f742ebaa"
+      },
       "source": {
         "authors": [
           "Wayne Barrett",
@@ -36,7 +60,7 @@
         "revision": "b5ade64dd2eddacbd5a46dab183aa8a13866ae17",
         "sha256": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36d23526b982af30e42239c09a07d58d51e2bbdbfca946f8eddb68c7f742ebaa"
     }
   }
