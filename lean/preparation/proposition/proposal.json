@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $k\\ge 1$ and $n\\ge 2$, let $G_{n,k}$ be the straight linear $k$-tree on vertices $1,\\ldots,n$. Vertices $i$ and $j$ are adjacent exactly when $0<|i-j|\\le k$, and each edge has resistance one.",
+      "id": "graph-and-adjacency",
+      "lean_fragment": "def straightLinearKTree (n k : ℕ) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun i j : Fin n => Nat.dist i.val j.val ≤ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $R_{n,k}$ for the effective resistance from vertex $1$ to vertex $n$. This is the voltage drop $V_1-V_n$ for a voltage vector $V$ satisfying $L_{G_{n,k}}V=e_1-e_n$, where $L_{G_{n,k}}$ is the graph Laplacian and $e_i$ is the $i$th coordinate vector.",
+      "id": "electrical-definition",
+      "lean_fragment": "exact ∀ t : ℕ, ∃ V : Fin (t + 2) → ℝ,\n    (straightLinearKTree (t + 2) k).lapMatrix ℝ *ᵥ V =\n      Pi.single 0 (1 : ℝ) - Pi.single (Fin.last (t + 1)) (1 : ℝ) ∧\n    R t = V 0 - V (Fin.last (t + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive integer $k$ stays fixed as $n\\to\\infty$. The networks are the full straight linear $k$-trees with unit resistors.",
+      "id": "positive-fixed-bandwidth",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n    (∃ R : ℕ → ℝ, straightLinearKTreeIsResistanceSequence k R) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every fixed $k\\ge 1$ a sequence of these endpoint resistances exists",
+      "id": "resistance-sequence-existence",
+      "lean_fragment": "(∃ R : ℕ → ℝ, straightLinearKTreeIsResistanceSequence k R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that every such sequence satisfies",
+      "id": "universality-over-sequences",
+      "lean_fragment": "∀ R : ℕ → ℝ, straightLinearKTreeIsResistanceSequence k R →\n      Filter.Tendsto",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\bigl(R_{n+1,k}-R_{n,k}\\bigr)\n=\\frac{6}{k(k+1)(2k+1)}.\n$$",
+      "id": "increment-limit",
+      "lean_fragment": "Filter.Tendsto (fun t : ℕ => R (t + 1) - R t) Filter.atTop\n        (nhds ((6 : ℝ) / ((k : ℝ) * ((k : ℝ) + 1) * (2 * (k : ℝ) + 1))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5ade64dd2eddacbd5a46dab183aa8a13866ae17",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the band graph and Kirchhoff resistance through explicit voltage witnesses, then requires existence and the exact real increment limit for every valid sequence.",
+      "credit": "Wayne Barrett, Emily J. Evans and Amanda E. Francis posed Conjecture 44 in the 2017 preprint and proved its bandwidth-two case in Theorem 30. The cited fixed TrureTuring declaration provides the complete formal result.",
+      "motivation": "The conjecture measures how endpoint effective resistance changes when one vertex is added to a straight linear network of fixed positive bandwidth.",
+      "statement": "For integers $k\\ge 1$ and $n\\ge 2$, let $G_{n,k}$ be the straight linear $k$-tree on vertices $1,\\ldots,n$. Vertices $i$ and $j$ are adjacent exactly when $0<|i-j|\\le k$, and each edge has resistance one.\n\nWrite $R_{n,k}$ for the effective resistance from vertex $1$ to vertex $n$. This is the voltage drop $V_1-V_n$ for a voltage vector $V$ satisfying $L_{G_{n,k}}V=e_1-e_n$, where $L_{G_{n,k}}$ is the graph Laplacian and $e_i$ is the $i$th coordinate vector.\n\nShow that for every fixed $k\\ge 1$ a sequence of these endpoint resistances exists, and that every such sequence satisfies\n$$\n\\lim_{n\\to\\infty}\\bigl(R_{n+1,k}-R_{n,k}\\bigr)\n=\\frac{6}{k(k+1)(2k+1)}.\n$$",
+      "title": "Barrett–Evans–Francis Conjecture 44 on resistance increments in straight linear k-trees"
+    },
+    "zh": {
+      "contribution": "Lean 按带状邻接规则定义网络，用满足单位源汇方程的电压见证刻画电阻序列，并明确要求序列存在且每个这样的序列都满足同一个增量极限。",
+      "credit": "Wayne Barrett、Emily J. Evans 和 Amanda E. Francis 在 2017 年预印本中提出猜想 44，并在定理 30 中证明带宽为二的情形。引文所固定的 TrureTuring 声明给出完整的形式化证明。",
+      "motivation": "猜想刻画固定正带宽的直线型线性网络每增加一个顶点时，两个端点间有效电阻增量的精确极限。",
+      "statement": "给定整数 $k\\ge 1$ 和 $n\\ge 2$，令 $G_{n,k}$ 为顶点集为 $\\{1,\\ldots,n\\}$ 的直线型线性 $k$-树。当且仅当 $0<|i-j|\\le k$ 时，顶点 $i$ 与 $j$ 相邻，每条边的电阻均为 1。\n\n记顶点 $1$ 到顶点 $n$ 的有效电阻为 $R_{n,k}$。它等于电压差 $V_1-V_n$，其中电压向量 $V$ 满足 $L_{G_{n,k}}V=e_1-e_n$，$L_{G_{n,k}}$ 是图拉普拉斯矩阵，$e_i$ 是第 $i$ 个坐标向量。\n\n证明对每个固定的 $k\\ge 1$，这样的端点电阻序列存在，且每个这样的序列都满足\n$$\n\\lim_{n\\to\\infty}\\bigl(R_{n+1,k}-R_{n,k}\\bigr)\n=\\frac{6}{k(k+1)(2k+1)}.\n$$",
+      "title": "关于直线型线性 k-树端点电阻增量的 Barrett–Evans–Francis 猜想 44"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174814-F057-barrett-evans-francis-straight-linear-k-tree-resistance",
+  "review_scope": {
+    "boundary_cases": "The size-two graph is one edge for any positive k. The band rule allows complete graphs when k ≥ n − 1. At k = 1 the graph is a path and the limit constant is one.",
+    "correspondence": {
+      "conclusion": "For each admitted k a Kirchhoff resistance sequence exists and the increment of every such sequence tends to 6 divided by k(k+1)(2k+1).",
+      "correspondence": "The source and sink are paper vertices 1 and n, mapped to zero and the last finite index. At n = t + 2 the paper increment is R (t + 1) minus R t.",
+      "definitions": "Vertices of Fin n correspond to the paper labels by addition of one. The symmetric positive band becomes a loopless simple graph and its real Laplacian models unit edge conductances.",
+      "hypotheses": "The bandwidth is a fixed positive integer. The full graph is used at each size with unit edge resistances. Sizes start at two to give distinct endpoints.",
+      "reviewer": "site-review-QznMKc7NbvfUJXsXyGmRV4JFCaeBw4gkK-_2lfxVMWw",
+      "scope": "The target formalizes the full straight family from Conjecture 44. Conjectures 49 and 50 concern linear 2-trees in general and triangular grids, respectively.",
+      "source_statement": "Conjecture 44 and Definition 43 appear in section 7 on page 20 of arXiv:1712.05883v1. Section 2 on page 3 specifies the electrical definition of the endpoint resistance."
+    },
+    "dependencies": "The fixed target uses Mathlib for simple graphs, finite vertices, real graph Laplacians and topological limits. The declared source is Conjecture 44 with the paper’s electrical definition. The proof candidate cites the separately pinned TrureTuring result.",
+    "domains": "The bandwidth is a positive natural number, sizes cover all n ≥ 2, voltages are real vectors on the finite vertex set, and endpoint resistances are real-valued.",
+    "nonvacuity": "Every graph in scope contains the consecutive path, and zero total current ensures solvability for its Laplacian. The constant kernel gives the same endpoint drop for every voltage solution. The target explicitly demands a resistance sequence.",
+    "preparer": "site-publication-b5ade64dd2eddacbd5a46dab183aa8a13866ae17",
+    "reviewer": "site-review-QznMKc7NbvfUJXsXyGmRV4JFCaeBw4gkK-_2lfxVMWw",
+    "source_sha256": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270",
+    "target_digest": "36d23526b982af30e42239c09a07d58d51e2bbdbfca946f8eddb68c7f742ebaa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wayne Barrett",
+      "Emily J. Evans",
+      "Amanda E. Francis"
+    ],
+    "locator": "§7, p. 20, Definition 43 and Conjecture 44.",
+    "path": "README.md",
+    "prior_credit": "Barrett, Evans, and Francis posed the general conjecture in the 2017 preprint. Their Theorem 30 proves the k = 2 case with limit 1/5. The cited TrureTuring Lean declaration proves the limit for every fixed positive integer k and includes existence of the Kirchhoff resistance sequence.",
+    "revision": "b5ade64dd2eddacbd5a46dab183aa8a13866ae17",
+    "sha256": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270"
+  },
+  "source_digest": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270",
+  "sources": {
+    "README.md": {
+      "sha256": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Classical\n\n/-- Vertex i in Fin n represents vertex i + 1 in Definition 43. -/\ndef straightLinearKTree (n k : ℕ) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun i j : Fin n => Nat.dist i.val j.val ≤ k)\n\n/-- R t is the endpoint voltage drop for one unit of current on the graph of size t + 2. -/\nnoncomputable def straightLinearKTreeIsResistanceSequence (k : ℕ) (R : ℕ → ℝ) : Prop := by\n  classical\n  exact ∀ t : ℕ, ∃ V : Fin (t + 2) → ℝ,\n    (straightLinearKTree (t + 2) k).lapMatrix ℝ *ᵥ V =\n      Pi.single 0 (1 : ℝ) - Pi.single (Fin.last (t + 1)) (1 : ℝ) ∧\n    R t = V 0 - V (Fin.last (t + 1))\n\n/-- Barrett–Evans–Francis, arXiv:1712.05883v1, Conjecture 44. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    (∃ R : ℕ → ℝ, straightLinearKTreeIsResistanceSequence k R) ∧\n    ∀ R : ℕ → ℝ, straightLinearKTreeIsResistanceSequence k R →\n      Filter.Tendsto (fun t : ℕ => R (t + 1) - R t) Filter.atTop\n        (nhds ((6 : ℝ) / ((k : ℝ) * ((k : ℝ) + 1) * (2 * (k : ℝ) + 1))))\n",
+    "state": "preparing",
+    "target_digest": "36d23526b982af30e42239c09a07d58d51e2bbdbfca946f8eddb68c7f742ebaa"
+  },
+  "target_id": "proposition"
+}
