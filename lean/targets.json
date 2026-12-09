@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174814-F057-barrett-evans-francis-straight-linear-k-tree-resistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $k\\ge 1$ and $n\\ge 2$, let $G_{n,k}$ be the straight linear $k$-tree on vertices $1,\\ldots,n$. Vertices $i$ and $j$ are adjacent exactly when $0<|i-j|\\le k$, and each edge has resistance one.\n\nWrite $R_{n,k}$ for the effective resistance from vertex $1$ to vertex $n$. This is the voltage drop $V_1-V_n$ for a voltage vector $V$ satisfying $L_{G_{n,k}}V=e_1-e_n$, where $L_{G_{n,k}}$ is the graph Laplacian and $e_i$ is the $i$th coordinate vector.\n\nShow that for every fixed $k\\ge 1$ a sequence of these endpoint resistances exists, and that every such sequence satisfies\n$$\n\\lim_{n\\to\\infty}\\bigl(R_{n+1,k}-R_{n,k}\\bigr)\n=\\frac{6}{k(k+1)(2k+1)}.\n$$",
+          "title": "Barrett–Evans–Francis Conjecture 44 on resistance increments in straight linear k-trees",
+          "value": "The conjecture gives the exact limiting change in endpoint resistance when the network gains one vertex. It extends the paper's $1/5$ limit for bandwidth $2$ to every fixed positive bandwidth $k$."
+        },
+        "zh": {
+          "statement": "给定整数 $k\\ge 1$ 和 $n\\ge 2$，令 $G_{n,k}$ 为顶点集为 $\\{1,\\ldots,n\\}$ 的直线型线性 $k$-树。当且仅当 $0<|i-j|\\le k$ 时，顶点 $i$ 与 $j$ 相邻，每条边的电阻均为 1。\n\n记顶点 $1$ 到顶点 $n$ 的有效电阻为 $R_{n,k}$。它等于电压差 $V_1-V_n$，其中电压向量 $V$ 满足 $L_{G_{n,k}}V=e_1-e_n$，$L_{G_{n,k}}$ 是图拉普拉斯矩阵，$e_i$ 是第 $i$ 个坐标向量。\n\n证明对每个固定的 $k\\ge 1$，这样的端点电阻序列存在，且每个这样的序列都满足\n$$\n\\lim_{n\\to\\infty}\\bigl(R_{n+1,k}-R_{n,k}\\bigr)\n=\\frac{6}{k(k+1)(2k+1)}.\n$$",
+          "title": "关于直线型线性 k-树端点电阻增量的 Barrett–Evans–Francis 猜想 44",
+          "value": "这条猜想给出了网络增加一个顶点时端点有效电阻增量的精确极限，将原论文在带宽为 $2$ 时得到的极限 $1/5$ 推广到每个固定的正整数带宽 $k$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wayne Barrett",
+          "Emily J. Evans",
+          "Amanda E. Francis"
+        ],
+        "locator": "§7, p. 20, Definition 43 and Conjecture 44.",
+        "path": "README.md",
+        "prior_credit": "Barrett, Evans, and Francis posed the general conjecture in the 2017 preprint. Their Theorem 30 proves the k = 2 case with limit 1/5. The cited TrureTuring Lean declaration proves the limit for every fixed positive integer k and includes existence of the Kirchhoff resistance sequence.",
+        "revision": "b5ade64dd2eddacbd5a46dab183aa8a13866ae17",
+        "sha256": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270"
+      },
+      "state": "preparing",
+      "target_digest": "36d23526b982af30e42239c09a07d58d51e2bbdbfca946f8eddb68c7f742ebaa"
+    }
+  }
 }
