@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size two every allowed bandwidth gives a single edge. When k reaches n − 1, the same band rule gives the complete graph.",
+      "clause": "graph-and-adjacency",
+      "conclusion": "For every pair of labelled vertices, adjacency holds exactly when the absolute label difference is positive and at most k.",
+      "definitions": "The map from Fin n to the paper labels sends i to i + 1. Symmetric natural distance together with loop exclusion gives the specified positive label separation.",
+      "dependencies": "Mathlib provides finite indices, the edge relation constructor and natural distance. The unweighted Laplacian supplies the unit conductances.",
+      "hypotheses": "Definition 43 gives the zero-one bands. The unweighted Laplacian represents conductance one on each edge, hence resistance one.",
+      "nonvacuity": "For each permitted size, consecutive labels are adjacent since k is at least one, so the graph has distinct connected endpoints.",
+      "quantifiers": "The graph constructor takes arbitrary natural size and bandwidth. The target uses every size t + 2 and every positive bandwidth.",
+      "scope_and_credit": "Definition 43 on page 20 belongs to Barrett, Evans and Francis. Its band rule selects the straight graph family used by Conjecture 44.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the endpoints are 0 and Fin.last 1 in Fin 2. Their different indices give one source and one sink.",
+      "clause": "electrical-definition",
+      "conclusion": "The entry R t equals first voltage minus last voltage for a unit-current solution, which is the endpoint effective resistance.",
+      "definitions": "The graph Laplacian acts on V. The two Pi.single terms are the coordinate vectors at the first and last vertices, with signs plus and minus.",
+      "dependencies": "The predicate uses Mathlib lapMatrix, matrix-vector multiplication, real voltages, coordinate vectors and the last finite index.",
+      "hypotheses": "Each graph has unit conductances and at least two vertices. The current vector has components summing to zero.",
+      "nonvacuity": "Consecutive edges connect the graph. The Laplacian image includes the zero-sum current and its constant kernel makes the voltage drop independent of the witness.",
+      "quantifiers": "For each natural t the resistance predicate requires a real voltage witness on the corresponding graph with t + 2 vertices.",
+      "scope_and_credit": "Section 2 on page 3 supplies Kirchhoff’s law and the effective-resistance convention used by the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bandwidth one is permitted and gives the path family. For each fixed k the small sizes still follow Definition 43.",
+      "clause": "positive-fixed-bandwidth",
+      "conclusion": "Each positive bandwidth has its own sequence and its own limiting increment; the fixed parameter does not vary with the size index.",
+      "definitions": "The parameter k is the adjacency bandwidth of the full graph and is shared by every term of its resistance sequence.",
+      "dependencies": "Mathlib natural-number order expresses the bound and its atTop filter later ranges over the separate size index t.",
+      "hypotheses": "The only parameter restriction is 1 ≤ k. The size domain is all n from two onwards by the indexing of the resistance predicate.",
+      "nonvacuity": "The admitted bandwidths include one and all larger naturals. For all these values each pair of consecutive vertices has an edge.",
+      "quantifiers": "The outer universal quantifier chooses one natural k at a time before constructing R and taking its limit.",
+      "scope_and_credit": "Conjecture 44 on page 20 fixes the straight family and positive bandwidth. The qualitative subgraph consequence has a separate location on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existence conjunct includes the first term, at t = 0 and size two, by the universal t inside the resistance predicate.",
+      "clause": "resistance-sequence-existence",
+      "conclusion": "Existence of a whole endpoint-resistance sequence is a conjunct of the target and must be supplied for each positive k.",
+      "definitions": "The existence clause uses the same resistance-sequence predicate as the limit clause, with Kirchhoff witnesses at sizes t + 2.",
+      "dependencies": "The formulation uses the graph definition and Mathlib real-valued functions and matrices. The target explicitly requires a witness sequence.",
+      "hypotheses": "The unit current has zero total and the graph with every consecutive edge is connected for each k covered by the target.",
+      "nonvacuity": "The connected graph Laplacian has constants as kernel and its image contains the zero-sum source vector. Each voltage drop then determines a sequence term.",
+      "quantifiers": "For each positive k the target asks for a single real sequence with a valid voltage witness at every size.",
+      "scope_and_credit": "The existence obligation makes explicit the resistance sequence implicit in Conjecture 44 and uses the electrical definition on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence predicate covers the size-two term and has no extra lower bound on the size relative to k.",
+      "clause": "universality-over-sequences",
+      "conclusion": "Every sequence satisfying that characterization has the required limit of consecutive differences.",
+      "definitions": "A sequence qualifies if each entry is an endpoint drop for a Kirchhoff voltage solution at the corresponding size.",
+      "dependencies": "The quantifier is over real sequences and uses the same Mathlib graph Laplacian and finite endpoints as the existence conjunct.",
+      "hypotheses": "The antecedent is the electrical characterization for the same fixed k, imposed for all t with size t + 2.",
+      "nonvacuity": "The existence conjunct supplies at least one sequence. Connectedness makes any two valid voltage witnesses give the same drop at each size.",
+      "quantifiers": "After fixing positive k, the limit obligation concerns every real sequence satisfying the entire electrical predicate.",
+      "scope_and_credit": "The universal clause expresses the paper’s well-defined endpoint resistance without choosing a particular representative voltage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reindexing by two leaves the tail limit unchanged. Substitution gives limit 1 for k = 1 and 1/5 for k = 2.",
+      "clause": "increment-limit",
+      "conclusion": "The larger graph’s endpoint resistance minus the smaller graph’s tends to 6 divided by the product k(k+1)(2k+1).",
+      "definitions": "In Lean, t and t + 1 represent paper sizes n and n + 1 under n = t + 2. The limit point is a real number.",
+      "dependencies": "Mathlib atTop and nhds express the sequential real limit. Real casts on k implement real division by the stated product.",
+      "hypotheses": "The positive integer bandwidth keeps every denominator factor positive. Both terms use the same full family with unit resistances.",
+      "nonvacuity": "A resistance sequence is required by the existence conjunct, and consecutive terms are defined at every natural t in the increment.",
+      "quantifiers": "The limit is along all sufficiently large natural sizes for each fixed k and each electrically valid sequence.",
+      "scope_and_credit": "Barrett, Evans and Francis posed the general limit as Conjecture 44. Their Theorem 30 proves the case k = 2. The fixed TrureTuring declaration provides the general formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e12ff5bb058aabd17c8f01e5561f495d713db4ad9581463314502954efca451",
+  "repository": "lean4human/L4H-20261209-174814-F057-barrett-evans-francis-straight-linear-k-tree-resistance",
+  "reviewer_operation": "site-review-QznMKc7NbvfUJXsXyGmRV4JFCaeBw4gkK-_2lfxVMWw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the decoded English and Chinese publication statements cover the band graph in Definition 43, the unit-current voltage drop from section 2, and all of Conjecture 44. The target requires every fixed positive bandwidth, both consecutive sizes through n = t + 2, existence of the resistance sequence and the limit for every such sequence. The numerator, three denominator factors and larger-minus-smaller direction match the paper.",
+  "source_digest": "3c158c87797fb67c14921130453b3bb6d5d28b21ecebc32cfd00310232d09270",
+  "target_id": "proposition"
+}
